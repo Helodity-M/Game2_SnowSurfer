@@ -661,7 +661,7 @@ SurfaceEffector2D:
   m_ColliderMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_Speed: 9
+  m_Speed: 10
   m_SpeedVariation: 0
   m_ForceScale: 0.05
   m_UseContactForce: 0
@@ -678,6 +678,7 @@ GameObject:
   - component: {fileID: 1067745102}
   - component: {fileID: 1067745099}
   - component: {fileID: 1067745103}
+  - component: {fileID: 1067745104}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -699,7 +700,7 @@ Rigidbody2D:
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_AngularDamping: 5
   m_GravityScale: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -765,6 +766,19 @@ CapsuleCollider2D:
   m_Offset: {x: 0.11, y: -0.82}
   m_Size: {x: 1.46, y: 0.2}
   m_Direction: 1
+--- !u!114 &1067745104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1067745098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87be0aa75eaf59d49a2206e256527929, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  turnSpeed: 100
 --- !u!1 &1633649307
 GameObject:
   m_ObjectHideFlags: 0
