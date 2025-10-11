@@ -46,6 +46,7 @@ public class PlayerMovement : MonoBehaviour
         {
             totalRotation = 0;
             totalFlips++;
+            ScoreManager.instance.AddScore(100);
             Debug.Log(totalFlips);
         }
         previousRotation = curRotation;
