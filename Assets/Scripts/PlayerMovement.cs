@@ -44,7 +44,7 @@ public class PlayerMovement : MonoBehaviour
 
         if(Mathf.Abs(totalRotation) > 360)
         {
-            totalRotation = 0;
+            totalRotation -= 360 * Mathf.Sign(totalRotation);
             totalFlips++;
             ScoreManager.instance.AddScore(100);
             Debug.Log(totalFlips);

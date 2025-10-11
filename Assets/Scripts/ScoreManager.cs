@@ -4,7 +4,7 @@ using UnityEngine;
 public class ScoreManager : MonoBehaviour
 {
     [SerializeField] TMP_Text ScoreTextbox;
-    int score = 0;
+    public int score {get; private set;}
 
     public static ScoreManager instance;
 
@@ -17,12 +17,6 @@ public class ScoreManager : MonoBehaviour
         }
         instance = this;
     }
-
-    void Update()
-    {
-        ScoreTextbox.text = $"Score: {score}";
-    }
-
     public void AddScore(int score)
     {
         this.score += score;
