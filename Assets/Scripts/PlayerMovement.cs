@@ -14,6 +14,11 @@ public class PlayerMovement : MonoBehaviour
     SurfaceEffector2D surfaceEffector;
     [HideInInspector] public bool canControlPlayer = true;
 
+    //Flips
+    float previousRotation;
+    float totalRotation;
+    int totalFlips;
+
     void Start()
     {
         moveAction = InputSystem.actions.FindAction("Move");
@@ -28,7 +33,22 @@ public class PlayerMovement : MonoBehaviour
         if(canControlPlayer)
             rb2d.AddTorque(-moveVector.x * turnSpeed * Time.deltaTime);
 
+        CalculateFlips();
         surfaceEffector.speed = getSurfaceSpeed(moveVector.y);
+    }
+    void CalculateFlips()
+    {
+        float curRotation = transform.rotation.eulerAngles.z;
+
+        totalRotation += Mathf.DeltaAngle(previousRotation, curRotation);
+
+        if(Mathf.Abs(totalRotation) > 360)
+        {
+            totalRotation = 0;
+            totalFlips++;
+            Debug.Log(totalFlips);
+        }
+        previousRotation = curRotation;
     }
     float getSurfaceSpeed(float moveY)
     {
