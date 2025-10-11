@@ -12,6 +12,7 @@ public class PlayerMovement : MonoBehaviour
 
     Rigidbody2D rb2d;
     SurfaceEffector2D surfaceEffector;
+    [HideInInspector] public bool canControlPlayer = true;
 
     void Start()
     {
@@ -24,9 +25,15 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         Vector2 moveVector = moveAction.ReadValue<Vector2>();
+        if(canControlPlayer)
+            rb2d.AddTorque(-moveVector.x * turnSpeed * Time.deltaTime);
 
-        rb2d.AddTorque(-moveVector.x * turnSpeed * Time.deltaTime);
-
-        surfaceEffector.speed = moveVector.y > 0 ? boostSpeed : moveSpeed;
+        surfaceEffector.speed = getSurfaceSpeed(moveVector.y);
+    }
+    float getSurfaceSpeed(float moveY)
+    {
+        if(!canControlPlayer)
+            return 0;
+        return moveY > 0 ? boostSpeed : moveSpeed;
     }
 }
